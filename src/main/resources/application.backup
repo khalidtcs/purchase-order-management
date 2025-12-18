@@ -1,0 +1,32 @@
+quarkus:
+  # Database Configuration
+  datasource:
+    db-kind: postgresql
+    username: postgres
+    password: postgres
+    jdbc:
+      url: jdbc:postgresql://localhost:5432/purchase_order_db
+  
+  # Hibernate Configuration
+  hibernate-orm:
+    database:
+      generation: update
+    log:
+      sql: true
+    sql-load-script: no-file
+  
+  # HTTP Configuration
+  quarkus:
+    http:
+      port: 8080
+      cors:
+        ~: true
+        origins: 
+          - "*"
+  
+  # Log Configuration
+  log:
+    level: INFO
+    category:
+      "org.rukh.purchaseorder":
+        level: DEBUG
